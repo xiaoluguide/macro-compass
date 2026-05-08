@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Macro Compass · 宏观经济导航站</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <!-- KaTeX (公式渲染) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <!-- 全局 SVG 渐变定义 -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <linearGradient id="sageGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9CAB97"/>
+        <stop offset="100%" stop-color="#7A8C76"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="app">
+
+    <!-- ============================================
+         侧边栏
+         ============================================ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🌿</div>
+        <div class="brand-text">
+          <div class="brand-title">Macro Compass</div>
+          <div class="brand-subtitle">宏观经济导航站</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">概览首页</span>
+        </button>
+        <button class="nav-item" data-view="notes">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">课程笔记</span>
+          <span class="nav-badge" id="notesBadge">4 / 10</span>
+        </button>
+        <button class="nav-item" data-view="map">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-label">知识地图</span>
+        </button>
+        <button class="nav-item" data-view="glossary">
+          <span class="nav-icon">📖</span>
+          <span class="nav-label">术语词典</span>
+          <span class="nav-badge" id="glossaryBadge">--</span>
+        </button>
+        <button class="nav-item" data-view="formulas">
+          <span class="nav-icon">∑</span>
+          <span class="nav-label">公式手册</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon">🎴</span>
+          <span class="nav-label">速记卡片</span>
+        </button>
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">自测练习</span>
+        </button>
+        <button class="nav-item" data-view="wrongbook">
+          <span class="nav-icon">🐛</span>
+          <span class="nav-label">错题本</span>
+          <span class="nav-badge" id="wrongbookBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="logbook">
+          <span class="nav-icon">📅</span>
+          <span class="nav-label">学习日志</span>
+        </button>
+        <button class="nav-item" data-view="reviewlist">
+          <span class="nav-icon">❓</span>
+          <span class="nav-label">待复习</span>
+          <span class="nav-badge" id="reviewBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="timeline">
+          <span class="nav-icon">⏳</span>
+          <span class="nav-label">历史时间线</span>
+        </button>
+        <button class="nav-item" data-view="sprint">
+          <span class="nav-icon">🎓</span>
+          <span class="nav-label">考前冲刺包</span>
+        </button>
+
+        <button class="nav-item" id="cmdkBtn" style="margin-top: 8px;">
+          <span class="nav-icon">🔍</span>
+          <span class="nav-label">全站搜索</span>
+          <span class="nav-badge" style="background: var(--bg-mist); color: var(--text-mute); font-family: var(--font-mono);">⌘K</span>
+        </button>
+
+        <button class="theme-toggle" id="themeToggle" title="切换深色 / 浅色模式">
+          <span class="nav-icon">🌗</span>
+          <span class="nav-label">深色模式</span>
+          <span class="theme-toggle-track"></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-label">慢一点，稳一点</div>
+        <div class="footer-quote">"Less is sometimes more"<br>— 你正在攻克的宏观经济学 🌱</div>
+      </div>
+    </aside>
+
+    <!-- ============================================
+         主内容
+         ============================================ -->
+    <main class="main">
+
+      <!-- ====== Dashboard ====== -->
+      <section class="view active" id="view-dashboard">
+        <div class="hero">
+          <div class="hero-greeting" id="heroGreeting">🌿 欢迎回来</div>
+          <div class="hero-title">Macro Compass · 宏观经济导航站</div>
+          <p class="hero-text">
+            这是为你量身定做的宏观经济学学习角。
+            从 hockey-stick 增长出发，慢慢看懂 GDP、技术、商业周期与经济政策。
+            我们一节课一节课来，<em>认真理解每一个 PPT 上的概念</em>，让你期末既稳又安心。
+          </p>
+        </div>
+
+        <!-- 进度环 -->
+        <div class="progress-ring-card">
+          <div class="progress-ring">
+            <svg width="120" height="120">
+              <circle class="ring-bg" cx="60" cy="60" r="50"/>
+              <circle class="ring-fg" cx="60" cy="60" r="50" id="ringFg"
+                      stroke-dasharray="0 314" pathLength="314"/>
+            </svg>
+            <div class="progress-ring-center">
+              <div class="pct" id="ringPct">0%</div>
+              <div class="label">完成度</div>
+            </div>
+          </div>
+          <div class="progress-ring-info">
+            <h3>📍 课程进度</h3>
+            <p id="progressText">还没开始？点开任意 unit，把读完的 section 标 ✓ 就会一步步填满圆环。</p>
+            <div class="progress-pills" id="progressPills"></div>
+          </div>
+        </div>
+
+        <!-- 学习打卡 -->
+        <div class="checkin-card" id="checkinCard"></div>
+
+        <div class="stat-grid">
+          <div class="stat-card sage">
+            <div class="stat-label">已学 Unit</div>
+            <div class="stat-number" id="statProgress">4 / 10</div>
+            <div class="stat-extra">前 4 节课全部知识点</div>
+          </div>
+          <div class="stat-card clay">
+            <div class="stat-label">收录术语</div>
+            <div class="stat-number" id="statGlossary">--</div>
+            <div class="stat-extra">中英对照</div>
+          </div>
+          <div class="stat-card mistblue">
+            <div class="stat-label">公式数量</div>
+            <div class="stat-number" id="statFormulas">--</div>
+            <div class="stat-extra">含推导与示例</div>
+          </div>
+          <div class="stat-card lavender">
+            <div class="stat-label">个人笔记</div>
+            <div class="stat-number" id="statHighlights">0</div>
+            <div class="stat-extra">高亮 + 批注</div>
+          </div>
+        </div>
+
+        <div class="page-header" style="margin-top: 12px;">
+          <div class="page-eyebrow">Course Outline</div>
+          <h2 class="page-title">📚 已上课程</h2>
+          <p class="page-subtitle">点击任意 unit 卡片，可以进入对应的笔记。每节课都按照老师 PPT 的章节顺序拆解，配上类比和考点提醒。</p>
+        </div>
+
+        <div class="unit-grid" id="unitGrid"></div>
+      </section>
+
+      <!-- ====== 课程笔记列表 ====== -->
+      <section class="view" id="view-notes">
+        <div class="page-header">
+          <div class="page-eyebrow">Notes</div>
+          <h2 class="page-title">📚 课程笔记</h2>
+          <p class="page-subtitle">我们覆盖了每节课 PPT 的全部知识点，并配上 0 基础友好的解释、生活类比、考点提醒。点击任意 unit 进入详情。</p>
+        </div>
+        <div class="unit-grid" id="notesGrid"></div>
+      </section>
+
+      <!-- ====== Unit 详情 ====== -->
+      <section class="view" id="view-unit">
+        <div id="unitDetail"></div>
+      </section>
+
+      <!-- ====== 知识地图 ====== -->
+      <section class="view" id="view-map">
+        <div class="page-header">
+          <div class="page-eyebrow">Course Map</div>
+          <h2 class="page-title">🗺️ 知识地图</h2>
+          <p class="page-subtitle">整门课就像一条登山步道，10 个 Unit 是 10 个景点。已学的高亮，未学的还在前方。</p>
+        </div>
+        <div class="map-container">
+          <div class="map-track" id="mapTrack"></div>
+        </div>
+      </section>
+
+      <!-- ====== 术语词典 ====== -->
+      <section class="view" id="view-glossary">
+        <div class="page-header">
+          <div class="page-eyebrow">Glossary</div>
+          <h2 class="page-title">📖 术语词典</h2>
+          <p class="page-subtitle">中英对照 + 简明定义。你可以按 Unit 筛选，也可以直接搜索关键词。</p>
+        </div>
+        <div class="glossary-toolbar">
+          <div class="search-box">
+            <input id="glossarySearch" type="text" placeholder="搜索术语，比如 GDP、Malthus、Schumpeter…">
+          </div>
+          <div class="filter-pills" id="glossaryFilter"></div>
+          <button class="btn" id="ankiGlossaryExport">📤 导出术语到 Anki</button>
+        </div>
+        <div class="glossary-list" id="glossaryList"></div>
+      </section>
+
+      <!-- ====== 公式手册 ====== -->
+      <section class="view" id="view-formulas">
+        <div class="page-header">
+          <div class="page-eyebrow">Formulas</div>
+          <h2 class="page-title">∑ 公式手册</h2>
+          <p class="page-subtitle">每个公式都有"含义 / 字母解释 / 何时用 / 例题"四件套，帮你少背、多懂。</p>
+        </div>
+        <div class="filter-pills" id="formulaFilter" style="margin-bottom: 18px;"></div>
+        <div id="formulaList"></div>
+      </section>
+
+      <!-- ====== 速记卡 ====== -->
+      <section class="view" id="view-flashcards">
+        <div class="page-header">
+          <div class="page-eyebrow">Flashcards</div>
+          <h2 class="page-title">🎴 速记卡片</h2>
+          <p class="page-subtitle">点击卡片翻面看答案。<strong>看完答案给自己评一下</strong>，下次会优先把"还要练"的推给你。</p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px; align-items:center;">
+          <div class="filter-pills" id="flashcardFilter"></div>
+          <button class="btn" id="ankiExport" style="margin-left:auto;">📤 导出到 Anki</button>
+        </div>
+        <div class="flashcard-stage">
+          <div class="flashcard-counter" id="flashcardCounter">— / —</div>
+          <div class="flashcard" id="flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="flashcard-q" id="flashcardQ">点击下方按钮开始</div>
+                <div class="flashcard-hint">点击卡片翻面查看答案</div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="flashcard-a" id="flashcardA"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flashcard-srs" id="flashcardSrs">
+            <button class="srs-btn again" data-grade="again">🔁 再来 (1 min)</button>
+            <button class="srs-btn hard" data-grade="hard">😣 困难 (3 min)</button>
+            <button class="srs-btn good" data-grade="good">🌿 良好 (1 day)</button>
+            <button class="srs-btn easy" data-grade="easy">✨ 简单 (3 days)</button>
+          </div>
+          <div class="srs-stats" id="srsStats">还没评估任何卡片</div>
+          <div class="flashcard-controls">
+            <button class="btn" id="prevCard">← 上一张</button>
+            <button class="btn btn-primary" id="shuffleCard">🔀 随机 / 智能抽</button>
+            <button class="btn" id="nextCard">下一张 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== 自测 ====== -->
+      <section class="view" id="view-quiz">
+        <div class="page-header">
+          <div class="page-eyebrow">Quiz</div>
+          <h2 class="page-title">📝 自测练习</h2>
+          <p class="page-subtitle">做错的题会自动收入"错题本"。简答题答完后可以对照参考要点自评 ✓/✗。</p>
+        </div>
+        <div class="quiz-toolbar" style="flex-direction: column; align-items: stretch; gap: 10px;">
+          <div class="filter-pills" id="quizModePills" style="margin-bottom: 4px;">
+            <button class="pill active" data-mode="objective">🔢 选择 / 判断 / 计算</button>
+            <button class="pill" data-mode="short">✍️ 简答题 (自评)</button>
+          </div>
+          <div class="filter-pills" id="quizFilter"></div>
+        </div>
+        <div id="quizList"></div>
+        <div id="quizFooter" style="text-align: center; margin-top: 24px;">
+          <button class="btn btn-primary" id="quizSubmit">📨 提交本组答题</button>
+          <button class="btn" id="quizReset" style="margin-left: 12px;">🔄 重置</button>
+        </div>
+        <div id="quizResult" style="margin-top: 24px;"></div>
+      </section>
+
+      <!-- ====== 错题本 ====== -->
+      <section class="view" id="view-wrongbook">
+        <div class="page-header">
+          <div class="page-eyebrow">Wrong Notebook</div>
+          <h2 class="page-title">🐛 错题本</h2>
+          <p class="page-subtitle">所有错过的题都在这里。每次重新尝试都会清掉对的题。</p>
+        </div>
+        <div id="wrongbookList"></div>
+      </section>
+
+      <!-- ====== 学习日志 ====== -->
+      <section class="view" id="view-logbook">
+        <div class="page-header">
+          <div class="page-eyebrow">Study Log</div>
+          <h2 class="page-title">📅 学习日志</h2>
+          <p class="page-subtitle">每次打卡 + 每次番茄钟 + 每次 section 完成，都会自动写在这里。</p>
+        </div>
+        <div id="logbookContent"></div>
+      </section>
+
+      <!-- ====== 待复习 ====== -->
+      <section class="view" id="view-reviewlist">
+        <div class="page-header">
+          <div class="page-eyebrow">Review List</div>
+          <h2 class="page-title">❓ 待复习清单</h2>
+          <p class="page-subtitle">在笔记里点过的 ❓ 按钮收集到这里。理解后再点 ✓ 移除即可。</p>
+        </div>
+        <div id="reviewlistContent"></div>
+      </section>
+
+      <!-- ====== 历史时间线 ====== -->
+      <section class="view" id="view-timeline">
+        <div class="page-header">
+          <div class="page-eyebrow">Historical Timeline</div>
+          <h2 class="page-title">⏳ 历史时间线</h2>
+          <p class="page-subtitle">把课里出现的人物、技术、政策、事件排到一条时间线上 — 1264 到现在的"宏观经济史"全图。</p>
+        </div>
+        <div class="timeline-toolbar">
+          <div class="filter-pills" id="timelineFilter"></div>
+        </div>
+        <div class="timeline-track" id="timelineTrack"></div>
+      </section>
+
+      <!-- ====== 考前冲刺包 ====== -->
+      <section class="view" id="view-sprint">
+        <div class="page-header">
+          <div class="page-eyebrow">Final Sprint</div>
+          <h2 class="page-title">🎓 考前冲刺包</h2>
+          <p class="page-subtitle">考前 2-3 周打开。把所有"考点 / 易混点 / 公式 / 模拟卷"按用法集中到一起，效率拉满。</p>
+        </div>
+        <div id="sprintContent"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============================================
+       命令面板 (Cmd/Ctrl + K)
+       ============================================ -->
+  <div class="cmdk-overlay hidden" id="cmdkOverlay">
+    <div class="cmdk-panel">
+      <div class="cmdk-input-wrap">
+        <input id="cmdkInput" class="cmdk-input" type="text" placeholder="搜索任何东西…笔记、术语、公式、题目、命令">
+        <span class="cmdk-shortcut">ESC</span>
+      </div>
+      <div class="cmdk-results" id="cmdkResults"></div>
+      <div class="cmdk-footer">
+        <span><span class="cmdk-key">↑</span> <span class="cmdk-key">↓</span> 选择</span>
+        <span><span class="cmdk-key">Enter</span> 跳转</span>
+        <span><span class="cmdk-key">ESC</span> 关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       番茄钟（迷你按钮 + 完整弹窗）
+       ============================================ -->
+  <div class="pomo-mini" id="pomoMini" title="番茄钟（25 分钟专注）">
+    🍅
+  </div>
+
+  <div class="pomo-modal-overlay hidden" id="pomoOverlay">
+    <div class="pomo-modal">
+      <button class="pomo-close" id="pomoClose">×</button>
+      <h3>🌿 专注番茄钟</h3>
+      <div class="pomo-modal-tag">FOCUS · 慢一点稳一点</div>
+
+      <div class="pomo-clock">
+        <svg width="220" height="220">
+          <circle class="clock-bg" cx="110" cy="110" r="100"/>
+          <circle class="clock-fg" cx="110" cy="110" r="100" id="pomoFg"
+                  stroke-dasharray="0 628" pathLength="628"/>
+        </svg>
+        <div class="pomo-clock-flower">
+          <div class="pomo-clock-emoji" id="pomoEmoji">🌱</div>
+          <div class="pomo-clock-time" id="pomoTime">25:00</div>
+          <div class="pomo-clock-status" id="pomoStatus">准备好了就开始吧</div>
+        </div>
+      </div>
+
+      <div class="pomo-presets">
+        <button class="pomo-preset active" data-min="25">25 分钟 · 标准</button>
+        <button class="pomo-preset" data-min="15">15 分钟 · 短</button>
+        <button class="pomo-preset" data-min="45">45 分钟 · 沉浸</button>
+        <button class="pomo-preset" data-min="5">5 分钟 · 休息</button>
+      </div>
+
+      <div class="pomo-controls">
+        <button class="btn btn-primary" id="pomoStart">▶ 开始</button>
+        <button class="btn" id="pomoPause">⏸ 暂停</button>
+        <button class="btn" id="pomoReset">↺ 重置</button>
+      </div>
+
+      <div class="pomo-stat" id="pomoStat">今天还没完成番茄钟</div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       数据 + 应用逻辑
+       ============================================ -->
+  <script src="data/units.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="data/formulas.js"></script>
+  <script src="data/flashcards.js"></script>
+  <script src="data/quiz.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="assets/interactives.js"></script>
+
+  <script>
+  /* ============================================
+     应用主逻辑
+     ============================================ */
+  const STORAGE_KEY = 'macro-compass-state.v2';
+
+  // 全局状态（暴露给 highlights.js 用）
+  window.MacroState = {
+    view: 'dashboard',
+    currentUnit: null,
+    glossaryFilter: 'all',
+    glossaryQuery: '',
+    formulaFilter: 'all',
+    flashcardFilter: 'all',
+    flashcardIndex: 0,
+    quizFilter: 'all',
+    quizMode: 'objective',    // 'objective' | 'short'
+    quizAnswers: {},
+    timelineFilter: 'all',
+    // 持久化部分：
+    wrongbook: [],            // 错题题目 ID 数组
+    readSections: {},         // { 'sec1-0': true, ... }
+    objectives: {},           // { '1-0': true, '1-1': true, ... }
+    checkins: [],             // ['2026-05-07', '2026-05-08', ...]
+    pomoCount: {},            // { '2026-05-07': 3 }
+    log: [],                  // [{ date, text, type }]
+    srs: {},                  // { 'flashcard-i': { grade, nextDue, reps } }
+    saScores: {},             // { 'sa-id': 'good'|'bad' }
+    reviewList: {},           // { 'kp-key': { unitId, title, en, body, tags, addedAt } }
+    theme: 'light'            // 'light' | 'dark'
+  };
+  const state = window.MacroState;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        Object.assign(state, {
+          wrongbook: saved.wrongbook || [],
+          readSections: saved.readSections || {},
+          objectives: saved.objectives || {},
+          checkins: saved.checkins || [],
+          pomoCount: saved.pomoCount || {},
+          log: saved.log || [],
+          srs: saved.srs || {},
+          saScores: saved.saScores || {},
+          reviewList: saved.reviewList || {},
+          theme: saved.theme || 'light'
+        });
+      }
+      applyTheme(state.theme);
+    } catch (e) { /* ignore */ }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        wrongbook: state.wrongbook,
+        readSections: state.readSections,
+        objectives: state.objectives,
+        checkins: state.checkins,
+        pomoCount: state.pomoCount,
+        log: state.log.slice(-200),
+        srs: state.srs,
+        saScores: state.saScores,
+        reviewList: state.reviewList,
+        theme: state.theme
+      }));
+    } catch (e) { /* ignore */ }
+  }
+
+  function applyTheme(t) {
+    state.theme = t;
+    document.body.classList.toggle('theme-dark', t === 'dark');
+    const tg = document.getElementById('themeToggle');
+    if (tg) {
+      tg.querySelector('.nav-label').textContent = t === 'dark' ? '浅色模式' : '深色模式';
+      tg.querySelector('.nav-icon').textContent = t === 'dark' ? '☀️' : '🌗';
+    }
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return d.toISOString().slice(0, 10);
+  }
+
+  function pushLog(text, type) {
+    state.log.push({ date: new Date().toISOString(), text: text, type: type || 'info' });
+    saveState();
+  }
+
+  /* ============================================
+     工具
+     ============================================ */
+  function el(tag, attrs = {}, ...children) {
+    const e = document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => {
+      if (k === 'class') e.className = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    });
+    children.flat().forEach(c => {
+      if (c == null) return;
+      if (typeof c === 'string') e.appendChild(document.createTextNode(c));
+      else e.appendChild(c);
+    });
+    return e;
+  }
+
+  function renderTeX(scope) {
+    if (typeof renderMathInElement === 'function') {
+      renderMathInElement(scope, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  }
+
+  /* ============================================
+     全局进度计算
+     ============================================ */
+  function totalSections() {
+    return UNITS.reduce((sum, u) => sum + u.sections.length, 0);
+  }
+  function readSectionCount() {
+    return Object.values(state.readSections).filter(v => v).length;
+  }
+  function progressPct() {
+    const t = totalSections();
+    return t === 0 ? 0 : Math.round(readSectionCount() / t * 100);
+  }
+  function unitReadCount(unit) {
+    return unit.sections.filter(s => state.readSections[s.id]).length;
+  }
+
+  /* ============================================
+     视图切换
+     ============================================ */
+  function switchView(view) {
+    state.view = view;
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+    if (view === 'unit') {
+      document.getElementById('view-unit').classList.add('active');
+      document.querySelector('.nav-item[data-view="notes"]').classList.add('active');
+    } else {
+      const sec = document.getElementById('view-' + view);
+      if (sec) sec.classList.add('active');
+      const nav = document.querySelector(`.nav-item[data-view="${view}"]`);
+      if (nav) nav.classList.add('active');
+    }
+
+    if (view === 'dashboard') renderDashboard();
+    else if (view === 'notes') renderNotes();
+    else if (view === 'map') renderMap();
+    else if (view === 'glossary') renderGlossary();
+    else if (view === 'formulas') renderFormulas();
+    else if (view === 'flashcards') renderFlashcards();
+    else if (view === 'quiz') renderQuiz();
+    else if (view === 'wrongbook') renderWrongbook();
+    else if (view === 'logbook') renderLogbook();
+    else if (view === 'reviewlist') renderReviewList();
+    else if (view === 'timeline') renderTimeline();
+    else if (view === 'sprint') renderSprint();
+
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+
+  /* ============================================
+     Dashboard
+     ============================================ */
+  function renderDashboard() {
+    document.getElementById('statProgress').textContent = UNITS.length + ' / 10';
+    document.getElementById('statGlossary').textContent = GLOSSARY.length;
+    document.getElementById('statFormulas').textContent = FORMULAS.length;
+    document.getElementById('statHighlights').textContent =
+      (window.MacroHighlights ? MacroHighlights.countAll() : 0);
+    document.getElementById('notesBadge').textContent = UNITS.length + ' / 10';
+    document.getElementById('glossaryBadge').textContent = GLOSSARY.length;
+
+    // 进度环
+    const pct = progressPct();
+    document.getElementById('ringPct').textContent = pct + '%';
+    document.getElementById('ringFg').setAttribute(
+      'stroke-dasharray', (pct * 3.14) + ' 314'
+    );
+    const readCount = readSectionCount();
+    const totalCount = totalSections();
+    document.getElementById('progressText').innerHTML = readCount === 0 ?
+      '还没标记任何 section？打开任意 unit，把读完的 section 右上角标 ✓ 就会看到圆环填满 🌿' :
+      `已学 <strong>${readCount}</strong> 个 section / 共 <strong>${totalCount}</strong> 个，再加把劲！`;
+
+    // 进度 pills
+    const pills = document.getElementById('progressPills');
+    pills.innerHTML = '';
+    UNITS.forEach(u => {
+      const r = unitReadCount(u);
+      const p = el('span', {
+        class: 'progress-pill' + (r === u.sections.length ? ' done' : ''),
+      }, `${u.icon} U${u.roman}: ${r}/${u.sections.length}`);
+      pills.appendChild(p);
+    });
+
+    // 打卡卡片
+    renderCheckin();
+
+    // 问候
+    const hour = new Date().getHours();
+    const greet = hour < 6 ? '🌙 还没睡呀' :
+                  hour < 12 ? '🌿 早上好' :
+                  hour < 18 ? '☀️ 下午好' :
+                  hour < 22 ? '🌅 晚上好' : '🌙 夜深啦';
+    document.getElementById('heroGreeting').textContent = greet + '，欢迎回来';
+
+    renderUnitGrid('unitGrid');
+  }
+
+  function renderCheckin() {
+    const card = document.getElementById('checkinCard');
+    const today = todayStr();
+    const isCheckedToday = state.checkins.includes(today);
+    const streak = computeStreak();
+
+    // 最近 7 天
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const ds = d.toISOString().slice(0, 10);
+      days.push({
+        d: ds,
+        label: ['日','一','二','三','四','五','六'][d.getDay()],
+        checked: state.checkins.includes(ds),
+        today: ds === today
+      });
+    }
+
+    card.innerHTML = `
+      <div class="checkin-head">
+        <h3>🌱 今日学习打卡</h3>
+        <div class="checkin-streak">连续 <strong>${streak}</strong> 天</div>
+      </div>
+      <div class="checkin-grid">
+        ${days.map(d => `<div class="checkin-day ${d.checked ? 'checked' : ''} ${d.today ? 'today' : ''}" title="${d.d}">${d.checked ? '' : d.label}</div>`).join('')}
+      </div>
+      <button class="checkin-button ${isCheckedToday ? 'done' : ''}" id="checkinBtn">
+        ${isCheckedToday ? '今天已经打卡啦，明天再来 🌿' : '点击签到'}
+      </button>
+    `;
+
+    document.getElementById('checkinBtn').onclick = function () {
+      if (isCheckedToday) return;
+      state.checkins.push(today);
+      pushLog('✨ 完成了今日打卡', 'checkin');
+      saveState();
+      renderCheckin();
+    };
+  }
+
+  function computeStreak() {
+    if (!state.checkins.length) return 0;
+    const sorted = [...state.checkins].sort();
+    let streak = 0;
+    const now = new Date();
+    for (let i = 0; i < 365; i++) {
+      const d = new Date(now);
+      d.setDate(d.getDate() - i);
+      const ds = d.toISOString().slice(0, 10);
+      if (state.checkins.includes(ds)) streak++;
+      else if (i > 0) break;  // 今天没打卡也不打断
+      else if (i === 0 && !state.checkins.includes(ds)) {
+        // 今天还没打但昨天有，连续延续
+        continue;
+      }
+    }
+    return streak;
+  }
+
+  function renderUnitGrid(targetId) {
+    const grid = document.getElementById(targetId);
+    grid.innerHTML = '';
+
+    UNITS.forEach(unit => {
+      const r = unitReadCount(unit);
+      const total = unit.sections.length;
+      const card = el('div', {
+        class: 'unit-card unlocked',
+        onclick: () => openUnit(unit.id)
+      },
+        el('div', { class: 'unit-roman' }, unit.roman),
+        el('div', { class: 'unit-name-en' }, unit.nameEn),
+        el('div', { class: 'unit-name-zh' }, unit.icon + ' ' + unit.nameZh),
+        el('div', { class: 'unit-meta' },
+          el('span', {}, unit.chapter),
+          el('span', {}, unit.pages + ' pages'),
+          el('span', { style: r === total ? 'background: var(--sage-light); color: var(--sage-deep); font-weight: 600;' : '' },
+             `📖 ${r}/${total}`)
+        )
+      );
+      grid.appendChild(card);
+    });
+
+    const remaining = [
+      { roman: 'V', nameEn: 'The Labour Market', nameZh: '劳动力市场', icon: '👥' },
+      { roman: 'VI', nameEn: 'Aggregate Demand & Unemployment', nameZh: '总需求与失业', icon: '📉' },
+      { roman: 'VII', nameEn: 'Credit, Banks and Money', nameZh: '信贷、银行与货币', icon: '🏦' },
+      { roman: 'VIII', nameEn: 'Inflation & Monetary Policy', nameZh: '通货膨胀与货币政策', icon: '💸' },
+      { roman: 'IX', nameEn: 'Tech Progress & Living Standards LR', nameZh: '长期：技术与生活水平', icon: '🚀' },
+      { roman: 'X', nameEn: 'Economic & Financial Crises', nameZh: '经济与金融危机', icon: '⚡' }
+    ];
+    remaining.forEach(u => {
+      const card = el('div', { class: 'unit-card locked' },
+        el('div', { class: 'unit-roman' }, u.roman),
+        el('div', { class: 'unit-name-en' }, u.nameEn),
+        el('div', { class: 'unit-name-zh' }, u.icon + ' ' + u.nameZh),
+        el('div', { class: 'unit-meta' }, el('span', {}, '🔒 待解锁'))
+      );
+      grid.appendChild(card);
+    });
+  }
+
+  /* ============================================
+     Unit 详情
+     ============================================ */
+  function openUnit(id) {
+    state.currentUnit = id;
+    const unit = UNITS.find(u => u.id === id);
+    if (!unit) return;
+
+    const container = document.getElementById('unitDetail');
+    container.innerHTML = '';
+
+    const headerEl = el('div', { class: 'page-header' },
+      el('div', { class: 'page-eyebrow' }, unit.chapter + ' · ' + unit.nameEn),
+      el('h2', { class: 'page-title' }, unit.icon + ' Unit ' + unit.roman + ' · ' + unit.nameZh),
+      el('p', { class: 'page-subtitle' }, unit.summary)
+    );
+    const printBtn = el('button', {
+      class: 'btn print-trigger',
+      style: 'margin-top: 12px;',
+      onclick: () => printCurrentUnit()
+    }, '🖨️ 打印 / 导出 PDF');
+    headerEl.appendChild(printBtn);
+    container.appendChild(headerEl);
+
+    // 进度条
+    const totalSec = unit.sections.length;
+    const readSec = unitReadCount(unit);
+    const pct = totalSec === 0 ? 0 : Math.round(readSec / totalSec * 100);
+    container.appendChild(
+      el('div', { class: 'unit-progress-bar' },
+        el('span', {}, '🌿 本节进度'),
+        el('div', { class: 'unit-progress-track' },
+          el('div', { class: 'unit-progress-fill', style: 'width: ' + pct + '%;' })
+        ),
+        el('span', { class: 'unit-progress-num' }, readSec + ' / ' + totalSec)
+      )
+    );
+
+    // 锚点导航
+    const anchorList = el('div', { class: 'anchor-list' },
+      el('div', { class: 'anchor-list-title' }, '本节速览（点击跳转）')
+    );
+    unit.sections.forEach(sec => {
+      const isRead = !!state.readSections[sec.id];
+      anchorList.appendChild(
+        el('a', { href: '#' + sec.id, onclick: (e) => {
+          e.preventDefault();
+          document.getElementById(sec.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }}, (isRead ? '✓ ' : '') + sec.icon + '  ' + sec.title)
+      );
+    });
+    container.appendChild(anchorList);
+
+    // 学习目标卡片（可勾选）
+    if (unit.objectives && unit.objectives.length) {
+      const objSection = el('div', { class: 'section' },
+        el('div', { class: 'section-header' },
+          el('div', { class: 'section-icon' }, '🎯'),
+          el('div', {},
+            el('div', { class: 'section-title' }, '本节学习目标'),
+            el('div', { class: 'section-subtitle' }, '点击 ✓ 来标记已掌握的目标')
+          )
+        )
+      );
+      const objWrap = el('div', {});
+      unit.objectives.forEach((o, i) => {
+        const key = unit.id + '-' + i;
+        const done = !!state.objectives[key];
+        const row = el('div', {
+          class: 'objective-row' + (done ? ' done' : ''),
+          onclick: () => {
+            state.objectives[key] = !state.objectives[key];
+            saveState();
+            row.classList.toggle('done', state.objectives[key]);
+          }
+        },
+          el('div', { class: 'objective-check' }),
+          el('div', { class: 'objective-text' }, o)
+        );
+        objWrap.appendChild(row);
+      });
+      objSection.appendChild(objWrap);
+      container.appendChild(objSection);
+    }
+
+    // 各 section
+    unit.sections.forEach(sec => {
+      const isRead = !!state.readSections[sec.id];
+      const secEl = el('div', {
+        class: 'section' + (isRead ? ' read' : ''),
+        id: sec.id
+      });
+      const header = el('div', { class: 'section-header' },
+        el('div', { class: 'section-icon' }, sec.icon),
+        el('div', {},
+          el('div', { class: 'section-title' }, sec.title),
+          el('div', { class: 'section-subtitle' }, sec.en)
+        ),
+        el('div', { class: 'section-controls' },
+          el('button', {
+            class: 'section-read' + (isRead ? ' active' : ''),
+            title: isRead ? '已读 — 点击撤销' : '标记为已读',
+            onclick: (e) => {
+              e.stopPropagation();
+              state.readSections[sec.id] = !state.readSections[sec.id];
+              const nowRead = state.readSections[sec.id];
+              secEl.classList.toggle('read', nowRead);
+              e.currentTarget.classList.toggle('active', nowRead);
+              if (nowRead) pushLog(`📖 完成了 Unit ${unit.roman} · ${sec.title}`, 'read');
+              saveState();
+              // 更新顶部进度条
+              const newReadSec = unitReadCount(unit);
+              const fill = container.querySelector('.unit-progress-fill');
+              const num = container.querySelector('.unit-progress-num');
+              const newPct = totalSec === 0 ? 0 : Math.round(newReadSec / totalSec * 100);
+              if (fill) fill.style.width = newPct + '%';
+              if (num) num.textContent = newReadSec + ' / ' + totalSec;
+            }
+          }),
+          el('button', {
+            class: 'section-toggle',
+            title: '折叠 / 展开',
+            onclick: (e) => {
+              e.stopPropagation();
+              secEl.classList.toggle('collapsed');
+            }
+          })
+        )
+      );
+      secEl.appendChild(header);
+
+      const content = el('div', { class: 'section-content' });
+      if (sec.intro) {
+        content.appendChild(el('p', { class: 'section-subtitle', style: 'margin-bottom: 18px;' }, sec.intro));
+      }
+      sec.blocks.forEach(b => content.appendChild(renderBlock(b)));
+      secEl.appendChild(content);
+
+      container.appendChild(secEl);
+    });
+
+    // Bridge
+    if (unit.bridge) {
+      const bridgeCard = el('div', { class: 'section', style: 'background: linear-gradient(135deg, #FDFBF6, #F4EFE6);' },
+        el('div', { class: 'section-header' },
+          el('div', { class: 'section-icon' }, '🌉'),
+          el('div', {},
+            el('div', { class: 'section-title' }, '前后承接'),
+            el('div', { class: 'section-subtitle' }, '这节课在课程地图中的位置')
+          )
+        )
+      );
+      if (unit.bridge.prev) {
+        bridgeCard.appendChild(el('p', { class: 'kp-body' },
+          el('strong', {}, '⬅️ 上一节：'), ' ' + unit.bridge.prev
+        ));
+      }
+      if (unit.bridge.next) {
+        bridgeCard.appendChild(el('p', { class: 'kp-body', style: 'margin-top: 12px;' },
+          el('strong', {}, '➡️ 下一节：'), ' ' + unit.bridge.next
+        ));
+      }
+      container.appendChild(bridgeCard);
+    }
+
+    switchView('unit');
+    renderTeX(container);
+
+    // 触发批注还原
+    setTimeout(() => {
+      if (window.MacroHighlights) MacroHighlights.refresh();
+    }, 30);
+  }
+
+  function renderBlock(b) {
+    switch (b.type) {
+      case 'kp': {
+        const kp = el('div', { class: 'kp' });
+        const reviewKey = 'kp-' + (state.currentUnit || '?') + '-' + b.title;
+        const title = el('div', { class: 'kp-title' }, b.title);
+        if (b.en) title.appendChild(el('span', { class: 'kp-en' }, '· ' + b.en));
+        if (b.tags) {
+          b.tags.forEach(t => {
+            const map = { exam: ['考点', 'tag-exam'], confuse: ['易混', 'tag-confuse'], easter: ['彩蛋', 'tag-easter'], key: ['核心', 'tag-key'] };
+            if (map[t]) title.appendChild(el('span', { class: 'tag ' + map[t][1] }, map[t][0]));
+          });
+        }
+        const isFlagged = !!state.reviewList[reviewKey];
+        const flagBtn = el('button', {
+          class: 'review-flag' + (isFlagged ? ' flagged' : ''),
+          title: isFlagged ? '已加入待复习清单 — 再点取消' : '我对这点还没懂，加入待复习清单',
+          onclick: (e) => {
+            e.stopPropagation();
+            if (state.reviewList[reviewKey]) {
+              delete state.reviewList[reviewKey];
+              flagBtn.classList.remove('flagged');
+            } else {
+              state.reviewList[reviewKey] = {
+                unitId: state.currentUnit,
+                title: b.title,
+                en: b.en || '',
+                body: b.body,
+                tags: b.tags || [],
+                addedAt: Date.now()
+              };
+              flagBtn.classList.add('flagged');
+              pushLog(`❓ 加入待复习：${b.title}`, 'review');
+            }
+            saveState();
+            updateBadges();
+          }
+        });
+        title.appendChild(flagBtn);
+        kp.appendChild(title);
+        kp.appendChild(el('div', { class: 'kp-body', html: b.body }));
+        return kp;
+      }
+      case 'analogy':
+        return el('div', { class: 'callout callout-analogy' }, b.text);
+      case 'tip':
+        return el('div', { class: 'callout callout-tip' }, b.text);
+      case 'warn':
+        return el('div', { class: 'callout callout-warn' }, b.text);
+      case 'exam':
+        return el('div', { class: 'callout callout-exam' }, b.text);
+      case 'quote':
+        return el('div', { class: 'callout callout-quote' }, b.text);
+      case 'formula': {
+        const wrap = el('div', { class: 'formula' });
+        wrap.appendChild(el('div', { html: '\\[' + b.tex + '\\]' }));
+        if (b.label) wrap.appendChild(el('span', { class: 'formula-label' }, b.label));
+        return wrap;
+      }
+      case 'table': {
+        const t = el('table', { class: 'tbl' });
+        const thead = el('thead');
+        const tr = el('tr');
+        b.head.forEach(h => tr.appendChild(el('th', {}, h)));
+        thead.appendChild(tr);
+        t.appendChild(thead);
+        const tbody = el('tbody');
+        b.rows.forEach(r => {
+          const trr = el('tr');
+          r.forEach((c, i) => {
+            const isNum = i > 0 && /^[0-9.£€$\-]/.test(c);
+            trr.appendChild(el('td', { class: isNum ? 'num' : '' }, c));
+          });
+          tbody.appendChild(trr);
+        });
+        t.appendChild(tbody);
+        return t;
+      }
+      case 'mindmap': {
+        const m = el('div', { class: 'mindmap' });
+        m.appendChild(el('div', { class: 'mindmap-title' }, b.title || '🧠 思维导图'));
+        const ul = el('ul');
+        b.items.forEach(item => {
+          const li = el('li', { html: item.text });
+          if (item.children) {
+            const sub = el('ul');
+            item.children.forEach(c => sub.appendChild(el('li', { html: c })));
+            li.appendChild(sub);
+          }
+          ul.appendChild(li);
+        });
+        m.appendChild(ul);
+        return m;
+      }
+      case 'case': {
+        const c = el('div', { class: 'case-box' });
+        c.appendChild(el('div', { class: 'case-title' }, '📊 ' + (b.title || '案例')));
+        c.appendChild(el('div', { html: b.body, class: 'kp-body' }));
+        return c;
+      }
+      case 'interactive': {
+        const host = el('div', {});
+        if (window.MacroInteractives) {
+          MacroInteractives.render(host, b.tool);
+        }
+        return host;
+      }
+      default:
+        return el('div', {}, '');
+    }
+  }
+
+  /* ============================================
+     课程笔记列表
+     ============================================ */
+  function renderNotes() {
+    renderUnitGrid('notesGrid');
+  }
+
+  /* ============================================
+     知识地图
+     ============================================ */
+  function renderMap() {
+    const track = document.getElementById('mapTrack');
+    track.innerHTML = '';
+
+    const all = [
+      { roman: 'I', nameEn: 'Introduction to Macroeconomics', nameZh: '宏观经济学导论', desc: 'Hockey-stick 增长 + GDP + 资本主义', unlocked: true, id: 1 },
+      { roman: 'II', nameEn: 'Technological Change & Economic Growth', nameZh: '技术变革与经济增长', desc: '经济模型 + Isocost + Malthus 模型', unlocked: true, id: 2 },
+      { roman: 'III', nameEn: 'The Aggregate Economy', nameZh: '总体经济：商业周期、消费与投资', desc: 'GDP=C+I+G+X−M + 良性 / 恶性循环', unlocked: true, id: 3 },
+      { roman: 'IV', nameEn: 'Aggregate Demand & Fiscal Policy', nameZh: '总需求与财政政策', desc: '乘数效应、节俭悖论、政府如何稳住经济', unlocked: true, id: 4 },
+      { roman: 'V', nameEn: 'The Labour Market', nameZh: '劳动力市场', desc: '工资如何决定、失业的微观基础' },
+      { roman: 'VI', nameEn: 'Aggregate Demand & Unemployment', nameZh: '总需求与失业', desc: '把宏观与劳动力市场连起来' },
+      { roman: 'VII', nameEn: 'Credit, Banks and Money', nameZh: '信贷、银行与货币', desc: '钱从哪来，银行如何创造货币' },
+      { roman: 'VIII', nameEn: 'Inflation & Monetary Policy', nameZh: '通货膨胀与货币政策', desc: '央行的工具箱：利率、QE' },
+      { roman: 'IX', nameEn: 'Tech Progress, Unemployment, Living Standards LR', nameZh: '长期：技术、失业、生活水平', desc: '把所有线索拼起来看长期' },
+      { roman: 'X', nameEn: 'Economic & Financial Crises', nameZh: '经济与金融危机', desc: '2008、新冠……为什么大危机会发生' }
+    ];
+
+    all.forEach((node) => {
+      const wrap = el('div', { class: 'map-node ' + (node.unlocked ? 'unlocked' : 'locked') });
+      const marker = el('div', { class: 'map-node-marker' },
+        el('div', { class: 'map-node-circle' }, node.roman),
+        el('div', { class: 'map-node-line' })
+      );
+      const content = el('div', { class: 'map-node-content', onclick: () => {
+        if (node.unlocked) openUnit(node.id);
+      }},
+        el('div', { class: 'map-node-title' }, node.nameZh),
+        el('div', { class: 'map-node-en' }, node.nameEn),
+        el('div', { class: 'map-node-desc' }, node.desc)
+      );
+      wrap.appendChild(marker);
+      wrap.appendChild(content);
+      track.appendChild(wrap);
+    });
+  }
+
+  /* ============================================
+     术语词典
+     ============================================ */
+  function renderGlossary() {
+    const filterEl = document.getElementById('glossaryFilter');
+    if (!filterEl.children.length) {
+      const pills = [
+        { key: 'all', label: '全部 (' + GLOSSARY.length + ')' },
+        { key: 1, label: 'Unit I' },
+        { key: 2, label: 'Unit II' },
+        { key: 3, label: 'Unit III' }
+      ];
+      pills.forEach(p => {
+        const b = el('button', {
+          class: 'pill' + (state.glossaryFilter === p.key ? ' active' : ''),
+          onclick: () => { state.glossaryFilter = p.key; renderGlossary(); }
+        }, p.label);
+        filterEl.appendChild(b);
+      });
+    } else {
+      filterEl.querySelectorAll('.pill').forEach((b, i) => {
+        b.classList.toggle('active', (i === 0 ? 'all' : i) === state.glossaryFilter);
+      });
+    }
+
+    const list = document.getElementById('glossaryList');
+    list.innerHTML = '';
+    const q = state.glossaryQuery.trim().toLowerCase();
+    GLOSSARY
+      .filter(g => state.glossaryFilter === 'all' || g.unit === state.glossaryFilter)
+      .filter(g => !q || g.en.toLowerCase().includes(q) || g.zh.includes(q) || g.def.toLowerCase().includes(q))
+      .forEach(g => {
+        list.appendChild(el('div', { class: 'term-card' },
+          el('div', { class: 'term-en' }, g.en),
+          el('div', { class: 'term-zh' }, g.zh),
+          el('div', { class: 'term-def' }, g.def),
+          el('div', { class: 'term-meta' }, el('span', {}, 'Unit ' + g.unit))
+        ));
+      });
+
+    if (!list.children.length) {
+      list.appendChild(el('div', { class: 'empty-state' },
+        el('div', { class: 'empty-state-icon' }, '🔍'),
+        el('div', { class: 'empty-state-text' }, '没有找到匹配的术语，换个关键词试试？')
+      ));
+    }
+  }
+
+  document.getElementById('glossarySearch').addEventListener('input', e => {
+    state.glossaryQuery = e.target.value;
+    renderGlossary();
+  });
+
+  /* ============================================
+     公式手册
+     ============================================ */
+  function renderFormulas() {
+    const filterEl = document.getElementById('formulaFilter');
+    if (!filterEl.children.length) {
+      ['all', 1, 2, 3].forEach((k, i) => {
+        const label = k === 'all' ? '全部' : 'Unit ' + ['I','II','III'][i-1];
+        filterEl.appendChild(el('button', {
+          class: 'pill' + (state.formulaFilter === k ? ' active' : ''),
+          onclick: () => { state.formulaFilter = k; renderFormulas(); }
+        }, label));
+      });
+    } else {
+      filterEl.querySelectorAll('.pill').forEach((b, i) => {
+        b.classList.toggle('active', (i === 0 ? 'all' : i) === state.formulaFilter);
+      });
+    }
+
+    const list = document.getElementById('formulaList');
+    list.innerHTML = '';
+    FORMULAS
+      .filter(f => state.formulaFilter === 'all' || f.unit === state.formulaFilter)
+      .forEach(f => {
+        const card = el('div', { class: 'formula-card', id: 'formula-' + f.id });
+        card.appendChild(el('div', { class: 'formula-card-title' },
+          el('span', {}, f.name),
+          el('span', { class: 'kp-en' }, '· ' + f.nameEn),
+          el('span', { class: 'tag tag-key', style: 'margin-left:auto;' }, 'Unit ' + f.unit)
+        ));
+        card.appendChild(el('div', { class: 'formula-card-symbol', html: '\\[' + f.tex + '\\]' }));
+        card.appendChild(el('section', {},
+          el('h5', {}, '含义'),
+          el('div', {}, f.meaning)
+        ));
+        const symList = el('ul', { class: 'dotted-list' });
+        f.symbols.forEach(s => symList.appendChild(el('li', {}, s.sym + ' = ' + s.desc)));
+        card.appendChild(el('section', {}, el('h5', {}, '字母解释'), symList));
+        card.appendChild(el('section', {}, el('h5', {}, '什么时候用'), el('div', {}, f.when)));
+        if (f.example) {
+          card.appendChild(el('section', {}, el('h5', {}, '示例'), el('div', {}, f.example)));
+        }
+        list.appendChild(card);
+      });
+
+    renderTeX(list);
+  }
+
+  /* ============================================
+     速记卡
+     ============================================ */
+  function getFlashcardPool() {
+    return FLASHCARDS.filter(c => state.flashcardFilter === 'all' || c.unit === state.flashcardFilter);
+  }
+
+  function renderFlashcards() {
+    const filterEl = document.getElementById('flashcardFilter');
+    if (!filterEl.children.length) {
+      ['all', 1, 2, 3].forEach((k, i) => {
+        const label = k === 'all' ? '全部' : 'Unit ' + ['I','II','III'][i-1];
+        filterEl.appendChild(el('button', {
+          class: 'pill' + (state.flashcardFilter === k ? ' active' : ''),
+          onclick: () => {
+            state.flashcardFilter = k;
+            state.flashcardIndex = 0;
+            renderFlashcards();
+          }
+        }, label));
+      });
+    } else {
+      filterEl.querySelectorAll('.pill').forEach((b, i) => {
+        b.classList.toggle('active', (i === 0 ? 'all' : i) === state.flashcardFilter);
+      });
+    }
+
+    const pool = getFlashcardPool();
+    if (!pool.length) return;
+    const card = pool[state.flashcardIndex % pool.length];
+    document.getElementById('flashcardCounter').textContent = `${(state.flashcardIndex % pool.length) + 1} / ${pool.length} · ${card.level}`;
+    document.getElementById('flashcardQ').textContent = card.q;
+    document.getElementById('flashcardA').textContent = card.a;
+    document.getElementById('flashcard').classList.remove('flipped');
+  }
+
+  document.getElementById('flashcard').addEventListener('click', () => {
+    document.getElementById('flashcard').classList.toggle('flipped');
+  });
+  document.getElementById('prevCard').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const pool = getFlashcardPool();
+    state.flashcardIndex = (state.flashcardIndex - 1 + pool.length) % pool.length;
+    renderFlashcards();
+  });
+  document.getElementById('nextCard').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const pool = getFlashcardPool();
+    state.flashcardIndex = (state.flashcardIndex + 1) % pool.length;
+    renderFlashcards();
+  });
+  document.getElementById('shuffleCard').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const pool = getFlashcardPool();
+    state.flashcardIndex = Math.floor(Math.random() * pool.length);
+    renderFlashcards();
+  });
+
+  /* ============================================
+     自测
+     ============================================ */
+  function getQuizPool() {
+    return QUIZ.filter(q => state.quizFilter === 'all' || q.unit === state.quizFilter);
+  }
+
+  function renderQuiz() {
+    const filterEl = document.getElementById('quizFilter');
+    if (!filterEl.children.length) {
+      ['all', 1, 2, 3].forEach((k, i) => {
+        const label = k === 'all' ? '全部题目' : 'Unit ' + ['I','II','III'][i-1];
+        filterEl.appendChild(el('button', {
+          class: 'pill' + (state.quizFilter === k ? ' active' : ''),
+          onclick: () => {
+            state.quizFilter = k;
+            state.quizAnswers = {};
+            document.getElementById('quizResult').innerHTML = '';
+            renderQuiz();
+          }
+        }, label));
+      });
+    } else {
+      filterEl.querySelectorAll('.pill').forEach((b, i) => {
+        b.classList.toggle('active', (i === 0 ? 'all' : i) === state.quizFilter);
+      });
+    }
+
+    const list = document.getElementById('quizList');
+    list.innerHTML = '';
+    getQuizPool().forEach((q, qi) => {
+      list.appendChild(renderQuestion(q, qi + 1));
+    });
+  }
+
+  function renderQuestion(q, num) {
+    const div = el('div', { class: 'question', id: 'q-' + q.id });
+    div.appendChild(el('div', { class: 'q-head' },
+      el('div', { class: 'q-num' }, '#' + num),
+      el('div', { class: 'q-type' }, q.type),
+      el('div', { class: 'q-type', style: 'background: var(--sage-light); color: var(--sage-deep);' }, 'Unit ' + q.unit)
+    ));
+    div.appendChild(el('div', { class: 'q-stem' }, q.stem));
+    const opts = el('div', { class: 'q-options' });
+    q.options.forEach((opt, i) => {
+      const letter = String.fromCharCode(65 + i);
+      const o = el('div', { class: 'q-option', onclick: () => {
+        state.quizAnswers[q.id] = i;
+        opts.querySelectorAll('.q-option').forEach(x => x.classList.remove('selected'));
+        o.classList.add('selected');
+      }},
+        el('span', { class: 'opt-letter' }, /^[A-D]\./.test(opt) ? '' : letter + '.'),
+        el('span', {}, opt)
+      );
+      if (state.quizAnswers[q.id] === i) o.classList.add('selected');
+      opts.appendChild(o);
+    });
+    div.appendChild(opts);
+    div.appendChild(el('div', { class: 'q-explain', id: 'exp-' + q.id },
+      el('span', { class: 'q-explain-label' }, '🌿 解析：'),
+      el('span', {}, q.explain)
+    ));
+    return div;
+  }
+
+  document.getElementById('quizSubmit').addEventListener('click', () => {
+    const pool = getQuizPool();
+    let correct = 0;
+    let total = 0;
+    pool.forEach(q => {
+      if (state.quizAnswers[q.id] == null) return;
+      total++;
+      const userAns = state.quizAnswers[q.id];
+      const div = document.getElementById('q-' + q.id);
+      const opts = div.querySelectorAll('.q-option');
+      opts.forEach((o, i) => {
+        o.classList.remove('correct-answer', 'wrong-answer');
+        if (i === q.answer) o.classList.add('correct-answer');
+        else if (i === userAns) o.classList.add('wrong-answer');
+      });
+      div.classList.remove('correct', 'incorrect');
+      if (userAns === q.answer) {
+        div.classList.add('correct');
+        correct++;
+        state.wrongbook = state.wrongbook.filter(id => id !== q.id);
+      } else {
+        div.classList.add('incorrect');
+        if (!state.wrongbook.includes(q.id)) state.wrongbook.push(q.id);
+      }
+      document.getElementById('exp-' + q.id).classList.add('show');
+    });
+
+    saveState();
+    updateBadges();
+
+    const result = document.getElementById('quizResult');
+    if (total === 0) {
+      result.innerHTML = '<div class="callout callout-warn">还没作答呢～先选一些题再提交吧</div>';
+    } else {
+      const rate = Math.round((correct / total) * 100);
+      const tone = rate >= 80 ? 'callout-tip' : rate >= 60 ? 'callout-analogy' : 'callout-warn';
+      result.innerHTML = `<div class="callout ${tone}" style="font-size: 15px;">
+        本次答题：${total} 题，答对 <strong>${correct}</strong> 题（正确率 ${rate}%）。
+        ${rate >= 80 ? '太棒了！状态在线 🌿' : rate >= 60 ? '稳扎稳打，再来一组就更好啦 🌱' : '别气馁，错题已收入"错题本"，下次再练 🌷'}
+      </div>`;
+      pushLog(`📝 完成一组题：答对 ${correct}/${total} 题（${rate}%）`, 'quiz');
+    }
+  });
+
+  document.getElementById('quizReset').addEventListener('click', () => {
+    state.quizAnswers = {};
+    document.getElementById('quizResult').innerHTML = '';
+    document.querySelectorAll('.q-explain').forEach(e => e.classList.remove('show'));
+    renderQuiz();
+  });
+
+  /* ============================================
+     错题本
+     ============================================ */
+  function renderWrongbook() {
+    const list = document.getElementById('wrongbookList');
+    list.innerHTML = '';
+
+    if (!state.wrongbook.length) {
+      list.appendChild(el('div', { class: 'empty-state' },
+        el('div', { class: 'empty-state-icon' }, '🌱'),
+        el('div', { class: 'empty-state-text' }, '错题本还是空的哦～<br>去"自测练习"做一组题吧，做错的题会自动收进来')
+      ));
+      return;
+    }
+
+    state.wrongbook.forEach((id, idx) => {
+      const q = QUIZ.find(x => x.id === id);
+      if (!q) return;
+      const card = renderQuestion(q, idx + 1);
+      card.querySelectorAll('.q-option').forEach((o, i) => {
+        if (i === q.answer) o.classList.add('correct-answer');
+      });
+      card.querySelector('.q-explain').classList.add('show');
+      list.appendChild(card);
+    });
+
+    list.appendChild(el('div', { style: 'text-align: center; margin-top: 24px;' },
+      el('button', { class: 'btn btn-warm', onclick: () => {
+        if (confirm('确定清空错题本吗？这一步不能撤回 🌿')) {
+          state.wrongbook = [];
+          saveState();
+          updateBadges();
+          renderWrongbook();
+        }
+      }}, '🧹 清空错题本')
+    ));
+  }
+
+  /* ============================================
+     学习日志
+     ============================================ */
+  function renderLogbook() {
+    const c = document.getElementById('logbookContent');
+    c.innerHTML = '';
+
+    // 顶部统计
+    const totalCheckins = state.checkins.length;
+    const totalPomos = Object.values(state.pomoCount).reduce((s, v) => s + v, 0);
+    const todayPomos = state.pomoCount[todayStr()] || 0;
+    const streak = computeStreak();
+
+    c.appendChild(el('div', { class: 'stat-grid', style: 'margin-bottom: 24px;' },
+      el('div', { class: 'stat-card sage' },
+        el('div', { class: 'stat-label' }, '总打卡'),
+        el('div', { class: 'stat-number' }, String(totalCheckins)),
+        el('div', { class: 'stat-extra' }, '天')
+      ),
+      el('div', { class: 'stat-card clay' },
+        el('div', { class: 'stat-label' }, '连续打卡'),
+        el('div', { class: 'stat-number' }, String(streak)),
+        el('div', { class: 'stat-extra' }, '不要断 🌱')
+      ),
+      el('div', { class: 'stat-card mistblue' },
+        el('div', { class: 'stat-label' }, '今日番茄钟'),
+        el('div', { class: 'stat-number' }, String(todayPomos)),
+        el('div', { class: 'stat-extra' }, '个 25 分钟')
+      ),
+      el('div', { class: 'stat-card lavender' },
+        el('div', { class: 'stat-label' }, '总番茄钟'),
+        el('div', { class: 'stat-number' }, String(totalPomos)),
+        el('div', { class: 'stat-extra' }, '个')
+      )
+    ));
+
+    // 学习日志
+    const logCard = el('div', { class: 'section' },
+      el('div', { class: 'section-header' },
+        el('div', { class: 'section-icon' }, '📆'),
+        el('div', {},
+          el('div', { class: 'section-title' }, '最近活动'),
+          el('div', { class: 'section-subtitle' }, '最新的在最上面，最多保留最近 200 条')
+        )
+      )
+    );
+
+    if (!state.log.length) {
+      logCard.appendChild(el('div', { class: 'empty-state' },
+        el('div', { class: 'empty-state-icon' }, '🌿'),
+        el('div', { class: 'empty-state-text' }, '还没有活动记录～<br>去打卡、做题、用番茄钟，这里就会自动记录')
+      ));
+    } else {
+      const sorted = [...state.log].sort((a, b) => new Date(b.date) - new Date(a.date));
+      sorted.forEach(entry => {
+        const d = new Date(entry.date);
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        logCard.appendChild(el('div', { class: 'log-entry' },
+          el('div', { class: 'log-date' }, m + '-' + day + ' ' + hh + ':' + mm),
+          el('div', { class: 'log-content' },
+            el('div', { class: 'log-text', html: entry.text })
+          )
+        ));
+      });
+    }
+
+    c.appendChild(logCard);
+  }
+
+  function updateBadges() {
+    document.getElementById('wrongbookBadge').textContent = state.wrongbook.length;
+    const reviewBadge = document.getElementById('reviewBadge');
+    if (reviewBadge) reviewBadge.textContent = Object.keys(state.reviewList).length;
+  }
+
+  /* ============================================
+     功能 9：SRS 简版（速记卡间隔重复）
+     ============================================ */
+  // grade -> 下一次出现的间隔（毫秒）
+  const SRS_INTERVALS = {
+    again: 1 * 60 * 1000,        // 1 min
+    hard:  3 * 60 * 1000,        // 3 min
+    good:  24 * 60 * 60 * 1000,  // 1 day
+    easy:  3 * 24 * 60 * 60 * 1000  // 3 days
+  };
+
+  function srsKey(card) {
+    return 'fc-' + card.unit + '-' + card.q.slice(0, 30);
+  }
+
+  function srsGrade(card, grade) {
+    const k = srsKey(card);
+    const now = Date.now();
+    const prev = state.srs[k] || { reps: 0 };
+    state.srs[k] = {
+      grade: grade,
+      lastSeen: now,
+      nextDue: now + SRS_INTERVALS[grade],
+      reps: prev.reps + 1
+    };
+    saveState();
+  }
+
+  function srsTier(card) {
+    const k = srsKey(card);
+    const r = state.srs[k];
+    if (!r) return { label: '🌱 新卡片', cls: 'tier-new' };
+    if (r.grade === 'again') return { label: '🔁 再练', cls: 'tier-1' };
+    if (r.grade === 'hard') return { label: '😣 困难', cls: 'tier-2' };
+    if (r.grade === 'good') return { label: '🌿 良好', cls: 'tier-3' };
+    if (r.grade === 'easy') return { label: '✨ 简单', cls: 'tier-4' };
+    return { label: '🌱 新卡片', cls: 'tier-new' };
+  }
+
+  // 智能抽：优先 due 的卡，其次未学过的，最后随机
+  function srsSmartPick() {
+    const pool = getFlashcardPool();
+    const now = Date.now();
+    const due = [], fresh = [], rest = [];
+    pool.forEach((c, idx) => {
+      const r = state.srs[srsKey(c)];
+      if (!r) fresh.push(idx);
+      else if (r.nextDue <= now) due.push(idx);
+      else rest.push(idx);
+    });
+    const ordered = [...due, ...fresh, ...rest];
+    return ordered.length ? ordered[Math.floor(Math.random() * Math.min(5, ordered.length))] : 0;
+  }
+
+  function updateSrsStats() {
+    const pool = getFlashcardPool();
+    const now = Date.now();
+    let due = 0, learned = 0;
+    pool.forEach(c => {
+      const r = state.srs[srsKey(c)];
+      if (r) {
+        learned++;
+        if (r.nextDue <= now) due++;
+      }
+    });
+    const stats = document.getElementById('srsStats');
+    if (stats) {
+      stats.textContent = pool.length === 0 ? '没有可用的卡片' :
+        `📚 ${pool.length} 张 · 🧠 ${learned} 张已评估 · ⏰ ${due} 张到期待练`;
+    }
+  }
+
+  function applySrsTagToCard() {
+    const pool = getFlashcardPool();
+    if (!pool.length) return;
+    const card = pool[state.flashcardIndex % pool.length];
+    const tier = srsTier(card);
+    const back = document.querySelector('.flashcard-back');
+    let tagEl = back && back.querySelector('.flashcard-tag');
+    if (back) {
+      if (!tagEl) {
+        tagEl = document.createElement('div');
+        tagEl.className = 'flashcard-tag';
+        back.appendChild(tagEl);
+      }
+      tagEl.className = 'flashcard-tag ' + tier.cls;
+      tagEl.textContent = tier.label;
+    }
+  }
+
+  // 重写 renderFlashcards 后调用 srs 状态更新
+  const _renderFlashcardsOriginal = renderFlashcards;
+  renderFlashcards = function () {
+    _renderFlashcardsOriginal();
+    applySrsTagToCard();
+    updateSrsStats();
+  };
+
+  // SRS 按钮事件
+  document.querySelectorAll('.srs-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const pool = getFlashcardPool();
+      if (!pool.length) return;
+      const card = pool[state.flashcardIndex % pool.length];
+      srsGrade(card, btn.dataset.grade);
+      pushLog(`🎴 评估了一张卡：「${card.q.slice(0, 30)}…」→ ${btn.dataset.grade}`, 'srs');
+      // 自动跳到下一张（智能抽）
+      state.flashcardIndex = srsSmartPick();
+      renderFlashcards();
+    });
+  });
+
+  // 把 shuffleCard 改为智能抽
+  document.getElementById('shuffleCard').replaceWith(document.getElementById('shuffleCard').cloneNode(true));
+  document.getElementById('shuffleCard').addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.flashcardIndex = srsSmartPick();
+    renderFlashcards();
+  });
+
+  /* ============================================
+     功能 14：Anki 导出（速记卡 + 术语）
+     ============================================ */
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: (mime || 'text/plain') + ';charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+      a.remove();
+    }, 100);
+  }
+
+  function escapeAnki(s) {
+    return String(s).replace(/"/g, '""').replace(/\n/g, '<br>');
+  }
+
+  document.getElementById('ankiExport').addEventListener('click', () => {
+    const cards = FLASHCARDS;
+    const lines = ['"Front","Back","Tags"'];
+    cards.forEach(c => {
+      lines.push(`"${escapeAnki(c.q)}","${escapeAnki(c.a)}","Macro Unit${c.unit} ${c.level}"`);
+    });
+    downloadFile('macro-flashcards-' + todayStr() + '.csv', lines.join('\n'), 'text/csv');
+    showToast('🎴 已导出 ' + cards.length + ' 张卡片到 CSV，可在 Anki 中导入');
+    pushLog('📤 导出了 ' + cards.length + ' 张速记卡到 Anki CSV', 'export');
+    saveState();
+  });
+
+  document.getElementById('ankiGlossaryExport').addEventListener('click', () => {
+    const lines = ['"Front","Back","Tags"'];
+    GLOSSARY.forEach(g => {
+      const front = `${g.en}<br><i>${g.zh}</i>`;
+      lines.push(`"${escapeAnki(front)}","${escapeAnki(g.def)}","Macro Glossary Unit${g.unit}"`);
+    });
+    downloadFile('macro-glossary-' + todayStr() + '.csv', lines.join('\n'), 'text/csv');
+    showToast('📖 已导出 ' + GLOSSARY.length + ' 个术语到 CSV');
+    pushLog('📤 导出了 ' + GLOSSARY.length + ' 个术语到 Anki CSV', 'export');
+    saveState();
+  });
+
+  /* ============================================
+     功能 13：主题切换
+     ============================================ */
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    saveState();
+  });
+
+  /* ============================================
+     功能 10：打印当前 unit
+     ============================================ */
+  function printCurrentUnit() {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('print-target'));
+    const unitView = document.getElementById('view-unit');
+    if (unitView) unitView.classList.add('print-target');
+    // 自动展开所有折叠 section
+    document.querySelectorAll('.section.collapsed').forEach(s => s.classList.remove('collapsed'));
+    setTimeout(() => window.print(), 200);
+  }
+
+  /* ============================================
+     功能 8：简答题 + 自评
+     ============================================ */
+  function renderShortAnswers() {
+    const list = document.getElementById('quizList');
+    list.innerHTML = '';
+    const pool = SHORT_ANSWERS.filter(s => state.quizFilter === 'all' || s.unit === state.quizFilter);
+
+    pool.forEach((sa, idx) => {
+      const card = el('div', { class: 'sa-card', id: 'sa-' + sa.id });
+      const head = el('div', { class: 'sa-head' },
+        el('span', { class: 'sa-num' }, '#' + (idx + 1)),
+        el('span', { class: 'q-type' }, '✍️ 简答'),
+        el('span', { class: 'q-type', style: 'background: var(--lavender-light); color: #8B708F;' }, 'Unit ' + sa.unit)
+      );
+      card.appendChild(head);
+      card.appendChild(el('div', { class: 'sa-stem' }, sa.stem));
+
+      const ta = el('textarea', {
+        class: 'sa-textarea',
+        placeholder: '在这里写下你的答案，写完点"看参考要点"对照（写多写少都没关系，自己说出来才是真的会）'
+      });
+      card.appendChild(ta);
+
+      const feedback = el('div', { class: 'sa-feedback', id: 'sa-fb-' + sa.id });
+
+      const actions = el('div', { class: 'sa-actions' },
+        el('button', {
+          class: 'btn btn-primary',
+          onclick: () => {
+            const userText = ta.value.toLowerCase();
+            // 渲染参考要点（命中的关键词高亮）
+            feedback.innerHTML = '';
+            feedback.appendChild(el('h5', {}, '🌿 参考要点 — 检查你写到了几条'));
+            const ul = el('ul', { class: 'sa-keypoints' });
+            sa.keypoints.forEach(kp => {
+              const pieces = kp.toLowerCase().split(/[/／、，]/).map(s => s.trim()).filter(Boolean);
+              const matched = pieces.some(p => p && userText.includes(p));
+              ul.appendChild(el('li', { class: matched ? 'matched' : '' }, kp));
+            });
+            feedback.appendChild(ul);
+
+            const modelWrap = el('div', { class: 'sa-model' });
+            modelWrap.innerHTML = `
+              <details>
+                <summary>💡 看参考完整答案</summary>
+                <div style="margin-top: 10px;">${escapeHtml(sa.model)}</div>
+              </details>
+            `;
+            feedback.appendChild(modelWrap);
+
+            // 自评按钮
+            const assess = el('div', { class: 'sa-self-assess' },
+              el('span', {}, '自评：'),
+              el('button', {
+                class: 'sa-assess-btn good' + (state.saScores[sa.id] === 'good' ? ' active' : ''),
+                onclick: function () {
+                  state.saScores[sa.id] = 'good';
+                  saveState();
+                  pushLog(`✍️ 简答自评 ✓：${sa.stem.slice(0, 30)}…`, 'sa');
+                  feedback.querySelectorAll('.sa-assess-btn').forEach(b => b.classList.remove('active'));
+                  this.classList.add('active');
+                }
+              }, '🌿 答到了'),
+              el('button', {
+                class: 'sa-assess-btn bad' + (state.saScores[sa.id] === 'bad' ? ' active' : ''),
+                onclick: function () {
+                  state.saScores[sa.id] = 'bad';
+                  saveState();
+                  pushLog(`✍️ 简答自评 ✗：${sa.stem.slice(0, 30)}…`, 'sa');
+                  feedback.querySelectorAll('.sa-assess-btn').forEach(b => b.classList.remove('active'));
+                  this.classList.add('active');
+                }
+              }, '🌷 还要练')
+            );
+            feedback.appendChild(assess);
+
+            feedback.classList.add('show');
+          }
+        }, '🔍 看参考要点'),
+        el('button', {
+          class: 'btn',
+          onclick: () => { ta.value = ''; feedback.classList.remove('show'); }
+        }, '🔄 清空')
+      );
+      card.appendChild(actions);
+      card.appendChild(feedback);
+
+      list.appendChild(card);
+    });
+
+    // 隐藏选择题的提交按钮
+    document.getElementById('quizFooter').style.display = 'none';
+  }
+
+  // 模式切换
+  document.querySelectorAll('#quizModePills .pill').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('#quizModePills .pill').forEach(b => b.classList.remove('active'));
+      p.classList.add('active');
+      state.quizMode = p.dataset.mode;
+      document.getElementById('quizResult').innerHTML = '';
+      if (state.quizMode === 'short') {
+        renderShortAnswers();
+      } else {
+        document.getElementById('quizFooter').style.display = '';
+        renderQuiz();
+      }
+    });
+  });
+
+  /* ============================================
+     功能 12：历史时间线
+     ============================================ */
+  function renderTimeline() {
+    const filterEl = document.getElementById('timelineFilter');
+    if (!filterEl.children.length) {
+      const types = [
+        { key: 'all', label: '全部 (' + TIMELINE.length + ')' },
+        { key: 'tech', label: '🔧 技术' },
+        { key: 'person', label: '👤 人物' },
+        { key: 'policy', label: '⚖️ 政策' },
+        { key: 'event', label: '🌍 事件' }
+      ];
+      types.forEach(t => {
+        filterEl.appendChild(el('button', {
+          class: 'pill' + (state.timelineFilter === t.key ? ' active' : ''),
+          onclick: () => { state.timelineFilter = t.key; renderTimeline(); }
+        }, t.label));
+      });
+    } else {
+      filterEl.querySelectorAll('.pill').forEach(b => {
+        const types = ['all', 'tech', 'person', 'policy', 'event'];
+        const idx = Array.from(filterEl.children).indexOf(b);
+        b.classList.toggle('active', types[idx] === state.timelineFilter);
+      });
+    }
+
+    const track = document.getElementById('timelineTrack');
+    track.innerHTML = '';
+    const events = [...TIMELINE].sort((a, b) => a.year - b.year);
+    events.forEach(ev => {
+      if (state.timelineFilter !== 'all' && ev.type !== state.timelineFilter) return;
+      const node = el('div', { class: 'timeline-event type-' + ev.type },
+        el('div', { class: 'timeline-year' }, ev.year),
+        el('div', { class: 'timeline-title' },
+          el('span', { class: 'timeline-icon' }, ev.icon),
+          el('span', {}, ev.title)
+        ),
+        el('div', { class: 'timeline-desc' }, ev.desc),
+        el('div', { class: 'timeline-meta' },
+          el('span', { class: 'pill' }, 'Unit ' + ev.unit),
+          el('span', { class: 'pill', style: 'margin-left: 6px;' }, ev.type)
+        )
+      );
+      // 点击跳到对应 unit
+      node.addEventListener('click', () => {
+        if (ev.unit && UNITS.find(u => u.id === ev.unit)) openUnit(ev.unit);
+      });
+      track.appendChild(node);
+    });
+  }
+
+  /* ============================================
+     功能 11：考前冲刺包
+     ============================================ */
+  let SPRINT_VIEW = 'menu'; // 'menu' | 'exam' | 'confuse' | 'formulas' | 'mock'
+  const MOCK = { running: false, remaining: 0, timer: null, total: 0 };
+
+  function renderSprint() {
+    const c = document.getElementById('sprintContent');
+
+    if (SPRINT_VIEW === 'menu') {
+      // 统计
+      let examCount = 0, confuseCount = 0;
+      UNITS.forEach(u => u.sections.forEach(s => s.blocks.forEach(b => {
+        if (b.type === 'kp' && b.tags) {
+          if (b.tags.includes('exam')) examCount++;
+          if (b.tags.includes('confuse')) confuseCount++;
+        }
+        if (b.type === 'warn') confuseCount++;
+      })));
+
+      c.innerHTML = '';
+      const grid = el('div', { class: 'sprint-grid' });
+
+      grid.appendChild(el('div', { class: 'sprint-card', onclick: () => { SPRINT_VIEW = 'exam'; renderSprint(); } },
+        el('div', { class: 'icon' }, '⭐'),
+        el('div', { class: 'title' }, '所有考点速览'),
+        el('div', { class: 'sub' }, examCount + ' 个标记为「考点」的知识点')
+      ));
+      grid.appendChild(el('div', { class: 'sprint-card', onclick: () => { SPRINT_VIEW = 'confuse'; renderSprint(); } },
+        el('div', { class: 'icon' }, '⚠️'),
+        el('div', { class: 'title' }, '高频陷阱 / 易混点'),
+        el('div', { class: 'sub' }, confuseCount + ' 处易混淆 / 警告')
+      ));
+      grid.appendChild(el('div', { class: 'sprint-card', onclick: () => { SPRINT_VIEW = 'formulas'; renderSprint(); } },
+        el('div', { class: 'icon' }, '∑'),
+        el('div', { class: 'title' }, '公式速查'),
+        el('div', { class: 'sub' }, FORMULAS.length + ' 个公式紧凑版')
+      ));
+      grid.appendChild(el('div', { class: 'sprint-card', onclick: () => { SPRINT_VIEW = 'mock'; renderSprint(); } },
+        el('div', { class: 'icon' }, '⏱️'),
+        el('div', { class: 'title' }, '模拟卷 (带计时)'),
+        el('div', { class: 'sub' }, '20 道题 · 25 分钟')
+      ));
+
+      c.appendChild(grid);
+
+      c.appendChild(el('div', { class: 'callout callout-tip', style: 'margin-top: 18px;' },
+        '🌿 建议节奏：考前 2 周开始用本页。先看「考点速览」打底 → 反复练「易混点」→ 公式手默写 → 模拟卷掐时间。'
+      ));
+      return;
+    }
+
+    // 子页面：返回按钮
+    c.innerHTML = '';
+    c.appendChild(el('button', {
+      class: 'btn',
+      style: 'margin-bottom: 18px;',
+      onclick: () => { SPRINT_VIEW = 'menu'; if (MOCK.timer) { clearInterval(MOCK.timer); MOCK.timer = null; } renderSprint(); }
+    }, '← 返回冲刺包菜单'));
+
+    if (SPRINT_VIEW === 'exam') renderSprintExam(c);
+    else if (SPRINT_VIEW === 'confuse') renderSprintConfuse(c);
+    else if (SPRINT_VIEW === 'formulas') renderSprintFormulas(c);
+    else if (SPRINT_VIEW === 'mock') renderSprintMock(c);
+  }
+
+  function renderSprintExam(c) {
+    c.appendChild(el('h3', { style: 'margin-bottom: 14px; color: var(--text-ink);' }, '⭐ 考点速览'));
+    UNITS.forEach(u => {
+      const sec = el('div', { class: 'sprint-section' });
+      sec.appendChild(el('h4', { style: 'color: var(--sage-deep); margin-bottom: 12px;' },
+        u.icon + ' Unit ' + u.roman + ' · ' + u.nameZh));
+      let any = false;
+      u.sections.forEach(s => s.blocks.forEach(b => {
+        if (b.type === 'kp' && b.tags && b.tags.includes('exam')) {
+          any = true;
+          sec.appendChild(el('div', { class: 'kp', style: 'margin-bottom: 12px; border-left-color: var(--warmred);' },
+            el('div', { class: 'kp-title' },
+              el('span', {}, b.title),
+              b.en ? el('span', { class: 'kp-en' }, '· ' + b.en) : null,
+              el('span', { class: 'tag tag-exam' }, '考点')
+            ),
+            el('div', { class: 'kp-body', html: b.body })
+          ));
+        }
+      }));
+      if (any) c.appendChild(sec);
+    });
+    renderTeX(c);
+  }
+
+  function renderSprintConfuse(c) {
+    c.appendChild(el('h3', { style: 'margin-bottom: 14px;' }, '⚠️ 高频陷阱 / 易混点'));
+    UNITS.forEach(u => {
+      const items = [];
+      u.sections.forEach(s => s.blocks.forEach(b => {
+        if (b.type === 'kp' && b.tags && b.tags.includes('confuse')) items.push({ kind: 'kp', b: b });
+        if (b.type === 'warn') items.push({ kind: 'warn', b: b });
+      }));
+      if (!items.length) return;
+      const sec = el('div', { class: 'sprint-section' });
+      sec.appendChild(el('h4', { style: 'color: var(--sage-deep); margin-bottom: 12px;' },
+        u.icon + ' Unit ' + u.roman));
+      items.forEach(it => {
+        if (it.kind === 'warn') {
+          sec.appendChild(el('div', { class: 'callout callout-warn', style: 'margin-bottom: 10px;' }, it.b.text));
+        } else {
+          sec.appendChild(el('div', { class: 'kp', style: 'margin-bottom: 12px; border-left-color: var(--lavender);' },
+            el('div', { class: 'kp-title' }, it.b.title,
+              el('span', { class: 'tag tag-confuse' }, '易混')),
+            el('div', { class: 'kp-body', html: it.b.body })
+          ));
+        }
+      });
+      c.appendChild(sec);
+    });
+    renderTeX(c);
+  }
+
+  function renderSprintFormulas(c) {
+    c.appendChild(el('h3', { style: 'margin-bottom: 14px;' }, '∑ 公式速查（精简版）'));
+    const sec = el('div', { class: 'sprint-section' });
+    FORMULAS.forEach(f => {
+      sec.appendChild(el('div', {
+        style: 'padding: 12px 0; border-bottom: 1px dashed var(--border-soft); display: flex; gap: 14px; align-items: flex-start;'
+      },
+        el('div', { style: 'flex: 0 0 200px;' },
+          el('div', { style: 'font-weight: 700; color: var(--text-ink); font-size: 14px;' }, f.name),
+          el('div', { style: 'color: var(--text-mute); font-size: 11.5px;' }, f.nameEn + ' · Unit ' + f.unit)
+        ),
+        el('div', { style: 'flex: 1;' },
+          el('div', { class: 'formula-card-symbol', style: 'margin: 0 0 6px;', html: '\\[' + f.tex + '\\]' }),
+          el('div', { style: 'font-size: 12.5px; color: var(--text-body);' }, f.meaning)
+        )
+      ));
+    });
+    c.appendChild(sec);
+    renderTeX(c);
+  }
+
+  function renderSprintMock(c) {
+    if (!MOCK.running) {
+      c.appendChild(el('div', { class: 'sprint-section', style: 'text-align: center;' },
+        el('h3', { style: 'margin-bottom: 8px;' }, '⏱️ 模拟卷 · 25 分钟 · 20 题'),
+        el('p', { class: 'page-subtitle', style: 'margin-bottom: 18px;' },
+          '系统会从题库随机抽 20 题（含选择 / 判断 / 计算）。倒计时结束自动提交，做错的会进错题本。'),
+        el('button', {
+          class: 'btn btn-primary',
+          onclick: () => startMock(c)
+        }, '▶ 开始模拟卷')
+      ));
+      return;
+    }
+  }
+
+  function startMock(c) {
+    // 抽题：从全题库随机 20 题
+    const shuffled = [...QUIZ].sort(() => Math.random() - 0.5).slice(0, 20);
+    MOCK.running = true;
+    MOCK.remaining = 25 * 60;
+    MOCK.total = shuffled.length;
+
+    c.innerHTML = '';
+    c.appendChild(el('button', {
+      class: 'btn',
+      style: 'margin-bottom: 18px;',
+      onclick: () => { SPRINT_VIEW = 'menu'; MOCK.running = false; if (MOCK.timer) clearInterval(MOCK.timer); renderSprint(); }
+    }, '← 返回冲刺包菜单'));
+
+    const timer = el('div', { class: 'exam-timer', id: 'mockTimer' },
+      el('div', { class: 'exam-timer-time', id: 'mockTime' }, '25:00'),
+      el('div', { class: 'exam-timer-label' }, '⏰ 剩余时间 · 答完点底部「提交」'),
+      el('button', { class: 'btn btn-primary', onclick: submitMock }, '📨 提前提交')
+    );
+    c.appendChild(timer);
+
+    const list = el('div', { id: 'mockList' });
+    state.quizAnswers = {};
+    shuffled.forEach((q, idx) => list.appendChild(renderQuestion(q, idx + 1)));
+    c.appendChild(list);
+
+    c.appendChild(el('div', { style: 'text-align: center; margin-top: 24px;' },
+      el('button', { class: 'btn btn-primary', onclick: submitMock }, '📨 提交模拟卷')
+    ));
+
+    c.appendChild(el('div', { id: 'mockResult', style: 'margin-top: 24px;' }));
+
+    MOCK.timer = setInterval(() => {
+      MOCK.remaining--;
+      const m = String(Math.floor(MOCK.remaining / 60)).padStart(2, '0');
+      const s = String(MOCK.remaining % 60).padStart(2, '0');
+      const t = document.getElementById('mockTime');
+      if (t) t.textContent = m + ':' + s;
+      const tr = document.getElementById('mockTimer');
+      if (tr && MOCK.remaining < 60) tr.classList.add('warn');
+      if (MOCK.remaining <= 0) {
+        clearInterval(MOCK.timer);
+        MOCK.timer = null;
+        submitMock();
+      }
+    }, 1000);
+
+    function submitMock() {
+      if (!MOCK.running) return;
+      MOCK.running = false;
+      if (MOCK.timer) { clearInterval(MOCK.timer); MOCK.timer = null; }
+      let correct = 0, total = 0;
+      shuffled.forEach(q => {
+        if (state.quizAnswers[q.id] == null) return;
+        total++;
+        const userAns = state.quizAnswers[q.id];
+        const div = document.getElementById('q-' + q.id);
+        if (!div) return;
+        const opts = div.querySelectorAll('.q-option');
+        opts.forEach((o, i) => {
+          if (i === q.answer) o.classList.add('correct-answer');
+          else if (i === userAns) o.classList.add('wrong-answer');
+        });
+        if (userAns === q.answer) {
+          correct++;
+          state.wrongbook = state.wrongbook.filter(id => id !== q.id);
+        } else {
+          if (!state.wrongbook.includes(q.id)) state.wrongbook.push(q.id);
+        }
+        document.getElementById('exp-' + q.id).classList.add('show');
+      });
+      const rate = total === 0 ? 0 : Math.round(correct / total * 100);
+      const tone = rate >= 80 ? 'callout-tip' : rate >= 60 ? 'callout-analogy' : 'callout-warn';
+      const result = document.getElementById('mockResult');
+      result.innerHTML = `<div class="callout ${tone}" style="font-size: 16px;">
+        🎓 模拟卷完成！${total} 题 · 答对 <strong>${correct}</strong> 题（${rate}%）。
+        ${MOCK.remaining > 0 ? '剩余时间 ' + Math.floor(MOCK.remaining / 60) + ':' + String(MOCK.remaining % 60).padStart(2, '0') : '⏰ 用完了所有时间'}
+      </div>`;
+      pushLog(`🎓 完成模拟卷：${correct}/${total} 题（${rate}%）`, 'mock');
+      saveState();
+      updateBadges();
+    }
+  }
+
+  /* ============================================
+     功能 15：待复习清单
+     ============================================ */
+  function renderReviewList() {
+    const c = document.getElementById('reviewlistContent');
+    c.innerHTML = '';
+
+    const items = Object.entries(state.reviewList);
+    if (!items.length) {
+      c.appendChild(el('div', { class: 'empty-state' },
+        el('div', { class: 'empty-state-icon' }, '🌱'),
+        el('div', { class: 'empty-state-text' }, '清单是空的～<br>在 Unit 笔记里看到没懂的知识点，<strong>点旁边的 ❓ 按钮</strong>就会收到这里')
+      ));
+      return;
+    }
+
+    // 按 unit 分组
+    const grouped = {};
+    items.forEach(([key, val]) => {
+      const u = val.unitId || '?';
+      if (!grouped[u]) grouped[u] = [];
+      grouped[u].push({ key, val });
+    });
+
+    const sortedUnits = Object.keys(grouped).sort();
+    sortedUnits.forEach(uId => {
+      const u = UNITS.find(x => x.id === +uId);
+      const sec = el('div', { class: 'sprint-section' });
+      sec.appendChild(el('h4', { style: 'color: var(--sage-deep); margin-bottom: 12px;' },
+        (u ? (u.icon + ' Unit ' + u.roman + ' · ' + u.nameZh) : '其他') + ' · ' + grouped[uId].length + ' 条'
+      ));
+
+      grouped[uId].sort((a, b) => b.val.addedAt - a.val.addedAt).forEach(({ key, val }) => {
+        const card = el('div', { class: 'review-list-card' });
+        card.appendChild(el('div', { class: 'review-list-meta' },
+          el('span', {}, '📍 ' + new Date(val.addedAt).toLocaleString()),
+          el('a', {
+            onclick: () => {
+              if (val.unitId) openUnit(val.unitId);
+            }
+          }, '→ 跳到原文')
+        ));
+        card.appendChild(el('div', { class: 'review-list-content' },
+          el('div', { class: 'kp-title', style: 'margin-bottom: 8px;' },
+            el('span', {}, val.title),
+            val.en ? el('span', { class: 'kp-en' }, '· ' + val.en) : null
+          ),
+          el('div', { class: 'kp-body', html: val.body })
+        ));
+        card.appendChild(el('div', { class: 'review-list-actions' },
+          el('button', {
+            class: 'btn btn-primary',
+            onclick: () => {
+              delete state.reviewList[key];
+              saveState();
+              updateBadges();
+              renderReviewList();
+              pushLog(`🌿 复习完成：${val.title}`, 'review');
+            }
+          }, '✓ 我懂了'),
+          el('button', {
+            class: 'btn',
+            onclick: () => {
+              if (val.unitId) openUnit(val.unitId);
+            }
+          }, '🔍 再看一遍')
+        ));
+        sec.appendChild(card);
+      });
+
+      c.appendChild(sec);
+    });
+
+    renderTeX(c);
+  }
+
+  /* ============================================
+     命令面板 (Cmd+K)
+     ============================================ */
+  let cmdkActiveIdx = 0;
+  let cmdkCurrentItems = [];
+
+  function buildCmdkIndex() {
+    const items = [];
+
+    // 命令
+    [
+      { type: 'cmd', icon: '🏠', title: '回到首页', tag: 'NAV', action: () => switchView('dashboard') },
+      { type: 'cmd', icon: '📚', title: '课程笔记', tag: 'NAV', action: () => switchView('notes') },
+      { type: 'cmd', icon: '🗺️', title: '知识地图', tag: 'NAV', action: () => switchView('map') },
+      { type: 'cmd', icon: '📖', title: '术语词典', tag: 'NAV', action: () => switchView('glossary') },
+      { type: 'cmd', icon: '∑', title: '公式手册', tag: 'NAV', action: () => switchView('formulas') },
+      { type: 'cmd', icon: '🎴', title: '速记卡片', tag: 'NAV', action: () => switchView('flashcards') },
+      { type: 'cmd', icon: '📝', title: '自测练习', tag: 'NAV', action: () => switchView('quiz') },
+      { type: 'cmd', icon: '🐛', title: '错题本', tag: 'NAV', action: () => switchView('wrongbook') },
+      { type: 'cmd', icon: '📅', title: '学习日志', tag: 'NAV', action: () => switchView('logbook') },
+      { type: 'cmd', icon: '🍅', title: '打开番茄钟', tag: 'TOOL', action: () => openPomo() },
+    ].forEach(c => items.push(c));
+
+    // Units
+    UNITS.forEach(u => {
+      items.push({
+        type: 'unit',
+        icon: u.icon,
+        title: 'Unit ' + u.roman + ' · ' + u.nameZh,
+        subtitle: u.nameEn,
+        tag: u.chapter,
+        haystack: (u.nameZh + ' ' + u.nameEn + ' Unit ' + u.roman + ' ' + u.chapter).toLowerCase(),
+        action: () => openUnit(u.id)
+      });
+      // sections
+      u.sections.forEach(sec => {
+        items.push({
+          type: 'section',
+          icon: sec.icon,
+          title: sec.title,
+          subtitle: 'Unit ' + u.roman + ' · ' + sec.en,
+          tag: 'Unit ' + u.roman,
+          haystack: (sec.title + ' ' + sec.en + ' ' + u.nameZh).toLowerCase(),
+          action: () => {
+            openUnit(u.id);
+            setTimeout(() => {
+              document.getElementById(sec.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+          }
+        });
+      });
+    });
+
+    // 术语
+    GLOSSARY.forEach(g => {
+      items.push({
+        type: 'term',
+        icon: '📖',
+        title: g.en,
+        subtitle: g.zh + ' · ' + g.def.slice(0, 60) + (g.def.length > 60 ? '…' : ''),
+        tag: 'Unit ' + g.unit,
+        haystack: (g.en + ' ' + g.zh + ' ' + g.def).toLowerCase(),
+        action: () => {
+          state.glossaryFilter = 'all';
+          state.glossaryQuery = g.en;
+          switchView('glossary');
+          setTimeout(() => {
+            document.getElementById('glossarySearch').value = g.en;
+          }, 50);
+        }
+      });
+    });
+
+    // 公式
+    FORMULAS.forEach(f => {
+      items.push({
+        type: 'formula',
+        icon: '∑',
+        title: f.name + ' · ' + f.nameEn,
+        subtitle: f.meaning.slice(0, 70) + (f.meaning.length > 70 ? '…' : ''),
+        tag: 'Unit ' + f.unit,
+        haystack: (f.name + ' ' + f.nameEn + ' ' + f.meaning + ' ' + f.tex).toLowerCase(),
+        action: () => {
+          state.formulaFilter = 'all';
+          switchView('formulas');
+          setTimeout(() => {
+            document.getElementById('formula-' + f.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 80);
+        }
+      });
+    });
+
+    // 题目
+    QUIZ.forEach((q, i) => {
+      items.push({
+        type: 'quiz',
+        icon: '📝',
+        title: q.stem.slice(0, 60) + (q.stem.length > 60 ? '…' : ''),
+        subtitle: q.type + ' · Unit ' + q.unit,
+        tag: 'Q#' + (i + 1),
+        haystack: (q.stem + ' ' + q.type + ' ' + q.options.join(' ') + ' ' + q.explain).toLowerCase(),
+        action: () => {
+          state.quizFilter = q.unit;
+          switchView('quiz');
+          setTimeout(() => {
+            document.getElementById('q-' + q.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const el = document.getElementById('q-' + q.id);
+            if (el) {
+              el.style.boxShadow = '0 0 0 4px rgba(156, 171, 151, 0.35)';
+              setTimeout(() => { el.style.boxShadow = ''; }, 1200);
+            }
+          }, 100);
+        }
+      });
+    });
+
+    return items;
+  }
+
+  let CMDK_INDEX = null;
+  function ensureCmdkIndex() {
+    if (!CMDK_INDEX) CMDK_INDEX = buildCmdkIndex();
+    return CMDK_INDEX;
+  }
+
+  function openCmdk() {
+    document.getElementById('cmdkOverlay').classList.remove('hidden');
+    document.getElementById('cmdkInput').value = '';
+    document.getElementById('cmdkInput').focus();
+    cmdkSearch('');
+  }
+  function closeCmdk() {
+    document.getElementById('cmdkOverlay').classList.add('hidden');
+  }
+
+  function highlightHit(text, q) {
+    if (!q) return escapeHtml(text);
+    const regex = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+    return escapeHtml(text).replace(regex, '<mark class="cmdk-hit">$1</mark>');
+  }
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    })[c]);
+  }
+
+  function cmdkSearch(query) {
+    const q = query.trim().toLowerCase();
+    const all = ensureCmdkIndex();
+    const list = q ? all.filter(it => {
+      const hs = it.haystack || (it.title + ' ' + (it.subtitle || '')).toLowerCase();
+      return hs.includes(q);
+    }).slice(0, 50) : all.slice(0, 30);
+
+    cmdkCurrentItems = list;
+    cmdkActiveIdx = 0;
+
+    const container = document.getElementById('cmdkResults');
+    if (!list.length) {
+      container.innerHTML = '<div class="cmdk-empty">😶‍🌫️ 没找到匹配的内容，换个关键词？</div>';
+      return;
+    }
+
+    // 按 type 分组
+    const groups = {
+      cmd: { title: '操作', items: [] },
+      unit: { title: '课程单元', items: [] },
+      section: { title: '章节', items: [] },
+      term: { title: '术语', items: [] },
+      formula: { title: '公式', items: [] },
+      quiz: { title: '题目', items: [] }
+    };
+    list.forEach(it => groups[it.type] && groups[it.type].items.push(it));
+
+    let html = '';
+    let cursor = 0;
+    Object.entries(groups).forEach(([type, g]) => {
+      if (!g.items.length) return;
+      html += `<div class="cmdk-group"><div class="cmdk-group-title">${g.title} · ${g.items.length}</div>`;
+      g.items.forEach(it => {
+        const idx = cursor++;
+        html += `<div class="cmdk-item${idx === cmdkActiveIdx ? ' active' : ''}" data-idx="${idx}">
+          <div class="cmdk-icon">${it.icon}</div>
+          <div class="cmdk-text">
+            <div class="cmdk-title">${highlightHit(it.title, q)}</div>
+            ${it.subtitle ? `<div class="cmdk-subtitle">${highlightHit(it.subtitle, q)}</div>` : ''}
+          </div>
+          ${it.tag ? `<span class="cmdk-tag">${it.tag}</span>` : ''}
+        </div>`;
+      });
+      html += '</div>';
+    });
+    container.innerHTML = html;
+
+    container.querySelectorAll('.cmdk-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = +el.dataset.idx;
+        const item = cmdkCurrentItems[idx];
+        if (item) {
+          closeCmdk();
+          item.action();
+        }
+      });
+      el.addEventListener('mouseenter', () => {
+        cmdkActiveIdx = +el.dataset.idx;
+        updateCmdkActive();
+      });
+    });
+  }
+
+  function updateCmdkActive() {
+    document.querySelectorAll('.cmdk-item').forEach((el, i) => {
+      el.classList.toggle('active', +el.dataset.idx === cmdkActiveIdx);
+    });
+    const active = document.querySelector('.cmdk-item.active');
+    if (active) active.scrollIntoView({ block: 'nearest' });
+  }
+
+  document.getElementById('cmdkInput').addEventListener('input', e => cmdkSearch(e.target.value));
+  document.getElementById('cmdkInput').addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      cmdkActiveIdx = Math.min(cmdkActiveIdx + 1, cmdkCurrentItems.length - 1);
+      updateCmdkActive();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      cmdkActiveIdx = Math.max(cmdkActiveIdx - 1, 0);
+      updateCmdkActive();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const item = cmdkCurrentItems[cmdkActiveIdx];
+      if (item) {
+        closeCmdk();
+        item.action();
+      }
+    } else if (e.key === 'Escape') {
+      closeCmdk();
+    }
+  });
+  document.getElementById('cmdkOverlay').addEventListener('click', e => {
+    if (e.target.id === 'cmdkOverlay') closeCmdk();
+  });
+
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (document.getElementById('cmdkOverlay').classList.contains('hidden')) {
+        openCmdk();
+      } else {
+        closeCmdk();
+      }
+    }
+  });
+  document.getElementById('cmdkBtn').addEventListener('click', openCmdk);
+
+  /* ============================================
+     番茄钟
+     ============================================ */
+  const POMO = {
+    duration: 25 * 60,
+    remaining: 25 * 60,
+    timer: null,
+    phase: 'idle'  // idle | running | paused | done
+  };
+
+  function fmtTime(sec) {
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = (sec % 60).toString().padStart(2, '0');
+    return m + ':' + s;
+  }
+
+  function updatePomoUI() {
+    const ratio = (POMO.duration - POMO.remaining) / POMO.duration;
+    const dash = (ratio * 628).toFixed(1);
+    document.getElementById('pomoFg').setAttribute('stroke-dasharray', dash + ' 628');
+    document.getElementById('pomoTime').textContent = fmtTime(POMO.remaining);
+    const emojis = ['🌱', '🌿', '🌷', '🌸', '🌺', '🌻'];
+    const emojiIdx = Math.min(emojis.length - 1, Math.floor(ratio * emojis.length));
+    document.getElementById('pomoEmoji').textContent = emojis[emojiIdx];
+
+    document.getElementById('pomoStatus').textContent =
+      POMO.phase === 'running' ? '专注中…' :
+      POMO.phase === 'paused' ? '暂停了，准备好继续吗？' :
+      POMO.phase === 'done' ? '完成啦！' :
+      '准备好了就开始吧';
+
+    // mini button
+    const mini = document.getElementById('pomoMini');
+    mini.classList.toggle('running', POMO.phase === 'running');
+
+    // mini time tooltip
+    let timeEl = mini.querySelector('.pomo-mini-time');
+    if (POMO.phase === 'running' || POMO.phase === 'paused') {
+      if (!timeEl) {
+        timeEl = document.createElement('div');
+        timeEl.className = 'pomo-mini-time';
+        mini.appendChild(timeEl);
+      }
+      timeEl.textContent = fmtTime(POMO.remaining);
+    } else if (timeEl) {
+      timeEl.remove();
+    }
+
+    // 今日番茄
+    const today = todayStr();
+    const todayCount = state.pomoCount[today] || 0;
+    document.getElementById('pomoStat').textContent = todayCount === 0 ?
+      '今天还没完成番茄钟，加油吧 🌱' :
+      `今日已完成 🍅 × ${todayCount}`;
+  }
+
+  function startPomo() {
+    if (POMO.timer) return;
+    POMO.phase = 'running';
+    POMO.timer = setInterval(() => {
+      POMO.remaining--;
+      if (POMO.remaining <= 0) {
+        clearInterval(POMO.timer);
+        POMO.timer = null;
+        POMO.phase = 'done';
+        POMO.remaining = 0;
+        // 记录
+        const today = todayStr();
+        state.pomoCount[today] = (state.pomoCount[today] || 0) + 1;
+        pushLog(`🍅 完成一个番茄钟（${POMO.duration / 60} 分钟）`, 'pomo');
+        saveState();
+        updatePomoUI();
+        try {
+          // 播放小铃声
+          const audio = new Audio('data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');
+          audio.play().catch(() => {});
+        } catch (e) {}
+        if (document.getElementById('pomoOverlay').classList.contains('hidden')) {
+          // 不在弹窗里，弹个提示
+          showToast('🌿 番茄钟完成！休息一下吧');
+        } else {
+          alert('🌿 番茄钟完成！休息一下吧～');
+        }
+      } else {
+        updatePomoUI();
+      }
+    }, 1000);
+    updatePomoUI();
+  }
+
+  function pausePomo() {
+    if (POMO.timer) {
+      clearInterval(POMO.timer);
+      POMO.timer = null;
+      POMO.phase = 'paused';
+      updatePomoUI();
+    }
+  }
+
+  function resetPomo() {
+    if (POMO.timer) { clearInterval(POMO.timer); POMO.timer = null; }
+    POMO.remaining = POMO.duration;
+    POMO.phase = 'idle';
+    updatePomoUI();
+  }
+
+  function setPomoDuration(min) {
+    POMO.duration = min * 60;
+    POMO.remaining = POMO.duration;
+    POMO.phase = 'idle';
+    if (POMO.timer) { clearInterval(POMO.timer); POMO.timer = null; }
+    updatePomoUI();
+  }
+
+  function openPomo() {
+    document.getElementById('pomoOverlay').classList.remove('hidden');
+    updatePomoUI();
+  }
+  function closePomo() {
+    document.getElementById('pomoOverlay').classList.add('hidden');
+  }
+
+  document.getElementById('pomoMini').addEventListener('click', openPomo);
+  document.getElementById('pomoClose').addEventListener('click', closePomo);
+  document.getElementById('pomoStart').addEventListener('click', startPomo);
+  document.getElementById('pomoPause').addEventListener('click', pausePomo);
+  document.getElementById('pomoReset').addEventListener('click', resetPomo);
+  document.querySelectorAll('.pomo-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pomo-preset').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      setPomoDuration(+btn.dataset.min);
+    });
+  });
+  document.getElementById('pomoOverlay').addEventListener('click', e => {
+    if (e.target.id === 'pomoOverlay') closePomo();
+  });
+
+  /* ============================================
+     Toast 简单提示
+     ============================================ */
+  function showToast(text) {
+    let toast = document.getElementById('toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'toast';
+      toast.style.cssText = 'position:fixed;bottom:90px;right:24px;background:var(--text-ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:200;box-shadow:0 8px 22px rgba(0,0,0,0.3);transition:opacity 0.3s;';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = text;
+    toast.style.opacity = '1';
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => { toast.style.opacity = '0'; }, 3000);
+  }
+
+  /* ============================================
+     初始化
+     ============================================ */
+  function init() {
+    loadState();
+    renderDashboard();
+    updateBadges();
+    updatePomoUI();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  </script>
+
+  <!-- 批注脚本（必须在 MacroState 定义之后） -->
+  <script src="assets/highlights.js"></script>
+</body>
+</html>
